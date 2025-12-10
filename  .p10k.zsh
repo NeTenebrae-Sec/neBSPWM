@@ -1,0 +1,1 @@
+/home/neteumbra/.p10k.zsh
