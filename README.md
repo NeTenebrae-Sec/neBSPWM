@@ -47,9 +47,18 @@ cd neBSPWM-dotfiles
 ---
 
 ### 📢 Últimas actualizaciones del proyecto
-| Fecha 📅 | Update 📰 |
-| :--- | :--- |
-<!-- NEBSPWM:START -->| 28/12/2025 | [Día 53 | Bugs de post-producción neBSPWM 🐛  Hoy fue día ...](https://threads.net/@neteumbra/post/DSyuQy3Dnm9) || 27/12/2025 | [💀 Día 47–52 | Proyecto NebSPWM   Seis días de puro ricin...](https://threads.net/@neteumbra/post/DSv1okuiePg) || 26/12/2025 | [Felices fiestas! Mañana traigo un update especial, han sido días de mucho formatear. Xd Mañana update de que he estado haciendo!](https://threads.net/@neteumbra/post/DStxbT5joSH) || 20/12/2025 | [Día 46 | Ricing en Arch 💀   Aunque no lo crean, customizable Arch puede ser 10% estética y 90% pelear con archivos de configura...](https://threads.net/@neteumbra/post/DSePbdSjhj_) |<!-- NEBSPWM:END -->
+<table>
+  <thead>
+    <tr>
+      <th>Fecha 📅</th>
+      <th>Update 📰</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- NEBSPWM:START -->
+    <!-- NEBSPWM:END -->
+  </tbody>
+</table>
 
 ---
 
