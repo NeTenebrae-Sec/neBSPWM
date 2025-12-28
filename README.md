@@ -55,8 +55,24 @@ cd neBSPWM-dotfiles
     </tr>
   </thead>
   <tbody>
-    <!-- NEBSPWM:START -->
-    <!-- NEBSPWM:END -->
+    <!-- NEBSPWM:START --><tr><td>28/12/2025</td><td><a href='https://threads.net/@neteumbra/post/DSy0vdNjoMP'>Integré un pequeño módulo para el repo de neBSPWM. 
+
+La idea sería poder mostrar los updades del proyecto directamente en el readme, todo alimentado por Thread. Veamos cómo se comporta~</a></td></tr><tr><td>28/12/2025</td><td><a href='https://threads.net/@neteumbra/post/DSyuQy3Dnm9'>Día 53 | Bugs de post-producción neBSPWM 🐛
+
+Hoy fue día de testing intensivo. Aunque surgieron errores, lo que más valoro es cuánto estoy profundizando en la lógica de Bash y el manejo de entornos. Tuve que hacer unos cambios de último momento desde el IDE de GitHub pero todos fresco.</a></td></tr><tr><td>27/12/2025</td><td><a href='https://threads.net/@neteumbra/post/DSv1okuiePg'>💀 Día 47–52 | Proyecto NebSPWM 
+
+Seis días de puro ricing en Arch 🐧 una guerra digna de documentar. 
+ 
+Objetivo: dejar mi entorno BSPWM exactamente como lo imaginaba — limpio, automatizado y portable.</a></td></tr><tr><td>26/12/2025</td><td><a href='https://threads.net/@neteumbra/post/DStxbT5joSH'>&lt;div&gt;&lt;img src=&quot;https://scontent-mia3-2.cdninstagram.com/v/t51.2885-15/604674777_17920217241212873_6694358239685218171_n.jpg?stp=dst-jpg_e35_tt6&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InRocmVhZHMuRkVFRC5pbWFnZV91cmxnZW4uMjE5Nng2MDIuc2RyLmY4Mjc4Ny5kZWZhdWx0X2ltYWdlLmMyIn0&amp;_nc_ht=scontent-mia3-2.cdninstagram.com&amp;_nc_cat=105&amp;_nc_oc=Q6cZ2QGyAG7RtqFShEBO48Ac6dn1i-eVjsAJu5js_w9WWADg4zs8Im-QH3r7S8JUq6ERGMs&amp;_nc_ohc=K36FBPbNxfIQ7kNvwG5SLvG&amp;_nc_gid=dTBrHadVnnexX6vdRMT0Wg&amp;edm=APs17CUBAAAA&amp;ccb=7-5&amp;ig_cache_key=Mzc5NTkwNzQ0MjAxNDg0ODEzNQ%3D%3D.3-ccb7-5&amp;oh=00_AfkbooErB1wdpWi47G67jIY_ViviftLDjFEus6eO4HYiww&amp;oe=695679A0&amp;_nc_sid=10d13b&quot; style=&quot;width: 100%;&quot; /&gt;&lt;div&gt;Felices fiestas!
+Mañana traigo un update especial, han sido días de mucho formatear. Xd
+Mañana update de que he estado haciendo!&lt;/div&gt;&lt;/div&gt;</a></td></tr><tr><td>20/12/2025</td><td><a href='https://threads.net/@neteumbra/post/DSePbdSjhj_'>&lt;div&gt;&lt;img src=&quot;https://scontent-mia3-2.cdninstagram.com/v/t51.2885-15/601324882_17919510960212873_4219472261852078694_n.webp?efg=eyJ2ZW5jb2RlX3RhZyI6InRocmVhZHMuQ0FST1VTRUxfSVRFTS5pbWFnZV91cmxnZW4uMTA4MHgxMDAxLnNkci5mODI3ODcuZGVmYXVsdF9pbWFnZS5jMiJ9&amp;_nc_ht=scontent-mia3-2.cdninstagram.com&amp;_nc_cat=105&amp;_nc_oc=Q6cZ2QH1S-uui2uJ3h9Fen6ZHt3cfGV91vEhcDrZcJ9C7P-KGYLc4hSPji6rw5GGejJiAAs&amp;_nc_ohc=tiib_4PrSgEQ7kNvwErBAJN&amp;_nc_gid=v4ZlL6ha4F9r4a4qDtq3vw&amp;edm=APs17CUBAAAA&amp;ccb=7-5&amp;ig_cache_key=Mzc5MTUzNTc4ODI3MDY5MzE2Mw%3D%3D.3-ccb7-5&amp;oh=00_Afm5xeIou_IOVa5zuxt-BycqTeD8EePjb3KrhH9fOEwTzQ&amp;oe=69566E14&amp;_nc_sid=10d13b&quot; style=&quot;width: 100%;&quot; /&gt;&lt;div&gt;Día 46 | Ricing en Arch 💀 
+
+Aunque no lo crean, customizable Arch puede ser 10% estética y 90% pelear con archivos de configuración. Hoy la victoria fue contra LightDM y los permisos rotos 🐧⚔️
+
+✅ Catppuccin Mocha aplicado.
+✅ Automatización del entorno lista.
+
+Mañana: Polybar, módulos custom y el toque final.&lt;/div&gt;&lt;/div&gt;</a></td></tr><!-- NEBSPWM:END -->
   </tbody>
 </table>
 
