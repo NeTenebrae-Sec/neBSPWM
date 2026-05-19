@@ -1,24 +1,21 @@
 -- =========================================================
--- Treesitter & Rainbow Delimiters: Resaltado Sintáctico Pro.
--- Proporciona un análisis profundo del código para un coloreado
--- inteligente y estructural. Incluye soporte para el ecosistema 
--- de C, desarrollo Web y coloreado de paréntesis anidados (Rainbow).
--- Configurado con prioridad alta para Neovim 0.11 en Arch Linux.
+-- Treesitter & Rainbow Delimiters: Configuración para Neovim 0.12+
+-- Refactorizado para la nueva arquitectura (Reescritura total).
 -- =========================================================
 
 return {
   {
     "nvim-treesitter/nvim-treesitter",
-    branch = "master", 
     build = ":TSUpdate",
+    lazy = false, 
     dependencies = {
       "HiPhish/rainbow-delimiters.nvim",
     },
     config = function()
-      local configs = require("nvim-treesitter.configs")
+      local ts = require("nvim-treesitter")
 
-      configs.setup({
-        ensure_installed = { 
+      -- 1. Instalación de parsers
+      ts.install({ 
           -- === BASE & CORE ===
           "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline", "python",
           
@@ -28,8 +25,6 @@ return {
           "awk",           -- Procesamiento de texto (polybar/scripts)
           "ssh_config",    -- Gestión de hosts y llaves
           "passwd",        -- Archivos de sistema /etc/passwd
-          "git_config",    -- Configuración de git
-          "git_rebase",    -- Interactividad en git
           "diff",          -- Comparación de archivos y parches .pacnew
           "tmux",          -- Configuración de multiplexores
           "udev",          -- Reglas de dispositivos en Linux
@@ -51,53 +46,75 @@ return {
 
           -- === DESARROLLO WEB & DATOS ===
           "html", "css", "javascript", "typescript", "tsx", 
-          "json", "jsonc", -- JSON normal y con comentarios
+          "json", -- JSON normal y con comentarios
           "yaml",          -- Configuración de contenedores y servicios
           "toml",          -- Configs modernas (Alacritty/Starship)
           "scss",          -- Estilos avanzados
           "dockerfile",    -- Creación de entornos aislados
           "graphql",       -- Consultas de APIs modernas
           "xml",           -- Formatos de datos y configuraciones
-        },
-        sync_install = false,
-        auto_install = true,
-        highlight = {
-          enable = true, 
-          additional_vim_regex_highlighting = false,
-        },
-        indent = {
-          enable = true 
-        },
-        incremental_selection = {
-          enable = true,
-          keymaps = {
-            init_selection = "gnn",
-            node_incremental = "grn",
-            scope_incremental = "grc",
-            node_decremental = "grm",
-          },
-        },
+          "svelte", 
+          "typst", 
+          "vue",
+          "astro",
+
+          -- === VERSION CONTROL (GITHUB WORKFLOW) ===
+          "git_config",
+          "git_rebase",
+          "gitcommit",
+          "gitignore",
+          "gitattributes",
+          "diff",
+          
+          "latex",
+        })
+      
+      -- 2. Configuración de características NATIVAS (Highlight & Indent)
+      -- Filtramos para ignorar todo lo que no sea código real
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function(args)
+          local buftype = vim.bo[args.buf].buftype
+          local filetype = vim.bo[args.buf].filetype
+
+          -- Ignorar buffers que no son archivos (terminales, prompts, etc.)
+          if buftype ~= "" then return end
+
+          -- Ignorar explícitamente extensiones de plugins y archivos de imagen
+          local ignore_ft = { 
+            "image", "scat", "snacks_picker_list", "snacks_picker_input", 
+            "checkhealth", "help", "qf", "nofile" 
+          }
+          if vim.tbl_contains(ignore_ft, filetype) then return end
+
+          -- Intentamos activar Treesitter de forma segura
+          local success, _ = pcall(vim.treesitter.get_parser, args.buf)
+          if success then
+            vim.treesitter.start(args.buf)
+            -- Activamos también la indentación aquí mismo
+            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
+        end,
       })
+
+      -- 3. Plegado (Folding) - Configuración global
+      vim.opt.foldmethod = "expr"
+      vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+      vim.opt.foldenable = false
+      vim.opt.foldlevel = 99
 
       -- === CONFIGURACIÓN DE RAINBOW DELIMITERS ===
       local rb = require('rainbow-delimiters')
       
-      -- 1. Configuración lógica del plugin
       vim.g.rainbow_delimiters = {
-        strategy = {
-          [''] = rb.strategy['global'],
-        },
+        strategy = { [''] = rb.strategy['global'] },
         query = {
           [''] = 'rainbow-delimiters',
           lua = 'rainbow-blocks',
         },
-        priority = {
-          [''] = 110, -- Prioridad mayor a Treesitter para evitar solapamientos
-        },
+        priority = { [''] = 110 },
       }
 
-      -- 3. Autocomando de seguridad para Neovim 0.11
-      -- Fuerza la activación si el buffer ya está abierto o al entrar
+      -- Autocomando para asegurar que Rainbow funcione con el nuevo motor
       vim.api.nvim_create_autocmd({ "BufReadPost", "Syntax" }, {
         callback = function(args)
           if vim.treesitter.highlighter.active[args.buf] then
@@ -105,17 +122,6 @@ return {
           end
         end,
       })
-      
-      -- =========================================================
-      -- ===          CONFIGURACIÓN DE PLEGADO (FOLDING)       ===
-      -- Esto permite colapsar bloques de código (if, for, funciones)
-      -- de forma inteligente usando el parser de Treesitter.
-      -- =========================================================
-      vim.opt.foldmethod = "expr"
-      vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-      vim.opt.foldenable = false -- Evita que el código se abra plegado por defecto
-      vim.opt.foldlevel  = 99    -- Abre todos los niveles de plegado inicialmente
-
     end,
   }
 }
