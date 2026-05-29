@@ -78,7 +78,7 @@ El resultado es un entorno minimalista basado en **bspwm**, con **Rofi**, **Poly
 ```
 git clone https://github.com/neteumbra/neBSPWM-dotfiles.git
 cd neBSPWM-dotfiles
-./setup.sh
+bash ./setup.sh
 ```
 **Reiniciar:** `systemctl reboot`
 
